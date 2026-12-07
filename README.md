@@ -1,7 +1,5 @@
 # Сравнительный анализ моделей решёточного газа HPP (D2Q4) и FHP (D2Q6)
 
-
-
 ## Результаты моделирования
 
 ![Сравнение изотропии HPP и FHP](fig1_isotropy_comparison.png)
@@ -21,7 +19,10 @@
 ## Структура проекта
 
 ```text
-lga_hpp_fhp_hw/
+lga-hpp-fhp-hw/
+├── .github/
+│   └── workflows/
+│       └── tests.yml
 ├── .gitignore
 ├── requirements.txt
 ├── models.py
@@ -34,9 +35,11 @@ lga_hpp_fhp_hw/
 
 Требуется Python 3.9 или новее.
 
+Клонирование репозитория и переход в папку проекта:
+
 ```bash
-git clone <URL_ВАШЕГО_РЕПОЗИТОРИЯ>
-cd <ИМЯ_ПАПКИ_РЕПОЗИТОРИЯ>
+git clone https://github.com/golichnicov/lga-hpp-fhp-hw.git
+cd lga-hpp-fhp-hw
 python -m venv venv
 ```
 
@@ -69,6 +72,12 @@ pip install -r requirements.txt
 ```bash
 pytest -v
 ```
+
+## Автоматическая проверка через GitHub Actions
+
+При каждом отправленном коммите в ветку `main` и при создании Pull Request в `main` GitHub Actions автоматически устанавливает зависимости и запускает `pytest -v`.
+
+Результаты проверки можно посмотреть во вкладке **Actions** репозитория.
 
 ## Запуск вычислительных экспериментов через CLI
 
